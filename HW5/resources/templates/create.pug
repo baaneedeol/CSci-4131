@@ -1,0 +1,43 @@
+doctype html
+html(lang="en")
+  head
+    link(rel='stylesheet' href='/main.css')
+    script(src='/js/new_listing.js')
+    title Create a New Listing
+    include nav.pug
+
+    body
+      h1 Create a New Listing
+
+      form.create-listing-form(action='/create' method='POST')
+        label(for='title') Title:
+        input#title(type='text' name='title' required='')
+        br
+
+        label(for='image_url') Image URL:
+        input#image_url(type='url' name='image_url' required='')
+        br
+
+        label(for='description') Description:
+        textarea#description(name='description' required='')
+        br
+
+        label(for='category') Category:
+          select#category(name='category' required='')
+            option(value='All Categories') All Categories
+            option(value='First Editions') First Editions
+            option(value='Signed Copies') Signed Copies
+            option(value='Rare Collections') Rare Collections
+            option(value='Classic Literature') Classic Literature
+            option(value='Other') Other
+        br
+
+        #other-category-field(style='display: none;')
+          label(for='other_category') Other Category:
+          input#other_category(type='text' name='other_category')
+          
+        label(for='bid_end_date') Bid End Date:
+        input#bid_end_date(type='date' name='bid_end_date' required='')
+        br
+        
+        button(type='submit') Create Listing

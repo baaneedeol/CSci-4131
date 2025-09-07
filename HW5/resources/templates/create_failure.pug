@@ -1,0 +1,14 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Error
+    link(rel="stylesheet" href="/main.css")
+
+    include nav.pug
+
+    body.create-fail
+      h1 Error
+      h2 There was a problem with your submission. Please fill in all required fields and try again.
+      a.return-button(href="/create") Go back to Create Listing

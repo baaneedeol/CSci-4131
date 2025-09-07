@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+    <head>
+        <link rel="stylesheet" href="/main.css">
+        <meta charset="UTF-8">
+        <title>Vintage Book Auction</title>
+    </head>
+
+    <body id="mainpage">
+
+        <nav>
+            <a href="http://localhost:4131/">About Us</a>
+            <a href="http://localhost:4131/gallery">Gallery</a>
+
+            <form action="/gallery" method="get" id="search-form">
+                <input type="text" id="search-bar" name="query" placeholder="Search by title...">
+
+                <select name="category">
+                    <option value="All Categories">All Categories</option>
+                    <option value="First Editions">First Editions</option>
+                    <option value="Signed Copies">Signed Copies</option>
+                    <option value="Rare Collections">Rare Collections</option>
+                    <option value="Classic Literature">Classic Literature</option>
+                </select>
+
+                <input type="submit" value="Search">
+            </form>
+
+        </nav>
+
+        <h1>Vintage Book Auction</h1>
+        <h2>Your favorite vintage bookstore (that is 100% guaranteed real).</h2>
+        
+        <div class="container">
+
+            <div class="image-container">
+                <img src="http://localhost:4131/images/main" alt="Bookstore Layout" width="800" height="400">             
+            </div>
+
+            <div class="description-container">
+                
+                <p>
+                    The Vintage Book Auction company is the world's <strong>biggest</strong> vintage book auctioneer. We specialize in texts from the <em>regency</em> era. So think Jane Austen, Mary Shelley, and the Bronte Sisters (though technically they were writing during the Victorian Era, but pish posh as the English say).  
+                </p>
+        
+                <p>
+                    Since our beginning in 1990 (questionable since I was born in 2004), we have only grown larger and larger as we aquire more and more, as before mentioned <em>100% REAL</em> regency era books! We have successfully sold: 
+                </p>
+                    
+                <ul>
+                    <li>A First Edition Jane Austen Pride and Prejudice</li>
+                    <li>First Draft of Mary Shelley's Frankenstein (with her orginal handwriting)</li>
+                    <li>The Original Novella of The NutCracker and the Mouse King by E.T.A.Hoffman</li>
+                </ul>
+        
+                <p>
+                    As you can see, the Vintage Book Auction has whatever vintage books you are looking for! If you want us to find something that we don't have, please don't. Feel free to browse our website to find your next book find!
+                </p>
+
+            </div>
+
+        </div>
+
+    </body>
+
+</html>

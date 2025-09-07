@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+    <head>
+        <link rel="stylesheet" href="/main.css">
+        <meta charset="UTF-8">
+        <title>Vintage Book Auction</title>
+    </head>
+
+    <body id = "FileNotFound">
+        
+        <nav>
+            <a href="http://localhost:4131/">About Us</a>
+            <a href="http://localhost:4131/gallery">Gallery</a>
+
+            <form action="/gallery" method="get" id="search-form">
+                <input type="text" id="search-bar" name="query" placeholder="Search by title...">
+
+                <select name="category">
+                    <option value="All Categories">All Categories</option>
+                    <option value="First Editions">First Editions</option>
+                    <option value="Signed Copies">Signed Copies</option>
+                    <option value="Rare Collections">Rare Collections</option>
+                    <option value="Classic Literature">Classic Literature</option>
+                </select>
+
+                <input type="submit" value="Search">
+            </form>
+
+        </nav>
+
+        <p>
+            404 - File Not Found
+        </p>
+
+    </body>
+
+</html>

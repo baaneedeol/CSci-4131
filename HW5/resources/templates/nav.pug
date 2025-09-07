@@ -1,0 +1,19 @@
+doctype html
+html(lang="en") 
+
+  nav
+    a(href='http://localhost:4131/') About Us
+    a(href='http://localhost:4131/gallery') Gallery
+    if createListingButton
+      a.create-link(href='http://localhost:4131/create') Create Listing
+    if searchFormButton
+      form#search-form(action='/gallery' method='get')
+        input#search-bar(type='text' name='query' placeholder='Search by title...')
+        select(name='category')
+          option(value='All Categories') All Categories
+          option(value='First Editions') First Editions
+          option(value='Signed Copies') Signed Copies
+          option(value='Rare Collections') Rare Collections
+          option(value='Classic Literature') Classic Literature
+          option(value='Other') Other
+        input(type='submit' value='Search')

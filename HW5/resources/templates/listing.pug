@@ -1,0 +1,50 @@
+doctype html
+html(lang="en") 
+  head
+    title= escape_html(listing['title'])
+    link(rel="stylesheet", href="/main.css")
+    script(src="/js/bid.js")
+    include nav.pug
+
+  body(id="listings")
+
+    h1.listing-title= escape_html(listing['title'])
+
+    .container
+      .left-column
+        .image-container
+          img(src=escape_html(listing['image_url']), alt=escape_html(listing['title']))
+        .description-container
+          p= (listing['description'])
+      .right-column
+        h1.bids Bids
+
+        #new-bid
+          .button-container
+            button(id="place-bid-button", onclick="toggleBidForm()") Place Bid
+            
+          #bid-form(style="display: none;")
+            input(type="hidden", name="listing_id", value=listing['id'])
+            if prefill_bidder
+              label(for="bidder_name") Name:
+              input(type="text", id="bidder_name", name="bidder_name", value=prefill_bidder, disabled)
+            else
+              label(for="bidder_name") Name:
+              input(type="text", id="bidder_name", name="bidder_name", required)
+            label(for="bid_amount") Bid Amount:
+            input(type="number", id="bid_amount", name="bid_amount", min="{{current_max_bid}}", required)
+            label(for="bid_comment") Comment:
+            input(type="text", id="bid_comment", name="bid_comment", maxlength="50")
+            button(type="submit") Submit Bid
+        
+        #bid-list
+          if listing.bids.length
+            each bid in listing['bids']
+              .bid-box
+                .bid-details
+                  span.bidder-name= escape_html(bid['bidder'])
+                  span.bid-amount= typeset_dollars(bid['amount'])
+                .bid-comment= (bid['comment'])
+          else
+            .no-bids No bids placed yet.
+

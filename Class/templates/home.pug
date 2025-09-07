@@ -1,0 +1,12 @@
+html
+    head 
+        title GuestBook 
+    body 
+        h1 #{guests}!
+        ul 
+            each name in guestbook 
+                li #{name}
+        form(action = "sign" method = "post")
+            label(for="name") name: 
+            input#name(required, name = "name")
+            input(type="submit")

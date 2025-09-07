@@ -1,0 +1,24 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Add Flashcard
+    link(rel="stylesheet" href="/style.css")
+  body
+    .container
+      h1 Add Flashcard
+      form(action="/add" method="POST")
+        label(for="front") Front
+        br
+        input(type="text" name="front" id="front" required)
+        br
+        br
+        label(for="back") Back
+        br
+        input(type="text" name="back" id="back" required)
+        br
+        br
+        button(type="submit") Add Flashcard
+      a(href="/")
+        button Back to Flashcards

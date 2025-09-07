@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <link rel="stylesheet" href="/main.css">
+        <script src="/js/new_listing.js"></script>
+        <title>Create a New Listing</title>
+    </head>
+
+    <body>
+        <nav>
+            <a href="http://localhost:4131/">About Us</a>
+            <a href="http://localhost:4131/gallery">Gallery</a>
+            <a href="http://localhost:4131/create" class="create-link">Create Listing</a>
+        </nav>
+
+        <h1>Create a New Listing</h1>
+
+        <form action="/create" method="POST" class="create-listing-form">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required><br>
+
+            <label for="image_url">Image URL:</label>
+            <input type="url" id="image_url" name="image_url" required><br>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea><br>
+
+            <label for="category">Category:</label>
+
+            <select id="category" name="category" required>
+                <option value="All Categories">All Categories</option>
+                <option value="First Editions">First Editions</option>
+                <option value="Signed Copies">Signed Copies</option>
+                <option value="Rare Collections">Rare Collections</option>
+                <option value="Classic Literature">Classic Literature</option>
+                <option value="Other">Other</option>
+            </select><br>
+
+            <div id="other-category-field" style="display: none;">
+                <label for="other_category">Other Category:</label>
+                <input type="text" id="other_category" name="other_category">
+            </div>
+
+            <label for="bid_end_date">Bid End Date:</label>
+            <input type="date" id="bid_end_date" name="bid_end_date" required><br>
+
+            <button type="submit">Create Listing</button>
+        </form>
+
+    </body>
+    
+</html>

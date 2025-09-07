@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>About Me</title>
+        <style>
+
+            table, th, td {
+                border: 1px solid black;
+            }
+
+            body {
+                font-family: 'Times New Roman', Times, serif; 
+                background-color: lightgray;
+            }
+
+            th {
+                text-align: center; 
+                font-size: 16pt;
+                color: green;
+            }
+
+            .student_table {
+                background-color: lightgray;
+                color: red;
+            }
+
+            #text1 {
+                font-style: italic;
+                color: blue;
+            }
+
+            #text2 {
+                font-weight: bold; 
+                color: blue;
+            }
+
+            tr:nth-child(even) {
+                background-color: rgb(233, 170, 170);
+            }
+        </style>
+    </head>
+    <body>
+        <h1>HTML Table</h1>
+        <p id="text1">This is a table of students:</p>
+        <table>
+        <tr>
+            <th>Name</th>
+            <th>University</th>
+            <th>Major</th>
+        </tr>
+        <tr class="student_table">
+            <td>Alfred Smith</td>
+            <td>UCLA</td>
+            <td>Psychology</td>
+        </tr>
+        <tr class="student_table">
+            <td>Maria Jones</td>
+            <td>MIT</td>
+            <td>Statistics</td>
+        </tr>
+        <tr class="student_table">
+            <td>Jane Ellis</td>
+            <td>Stanford</td>
+            <td>Economics</td>
+        </tr>
+        </table>
+        <p id="text2">Thanks for reading!</p>
+    </body>
+</html>

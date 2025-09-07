@@ -1,0 +1,44 @@
+doctype html
+html
+  head
+    title Todo List
+    link(rel="stylesheet", href="/resources/css/style.css")
+  
+  nav
+    a(href="/profile") Profile
+
+  body
+    h1 Todo List
+
+    form(id="todoForm" action="/add" method="POST")
+      input(id="title" type="text" name="title" placeholder="Title" required)
+      textarea(id="description" name="description" placeholder="Description")
+      input(id="category" type="text" name="category" placeholder="Category")
+      input(id="deadline" type="date" name="deadline" placeholder="Deadline" required)
+      button(id="todo-submit" type="submit") Add Todo
+
+    form#filter-form(action="/todos" method="GET")
+      select(id="filter-dropdown" name="filter" onchange="this.form.submit()")
+        option(value="none") Select a Filter
+        option(value="all") All Todos
+        option(value="overdue") Overdue Todos
+        option(value="sort-deadline-asc") Sort by Latest to Newest (Ascending)
+        option(value="sort-deadline-desc") Sort by Newest to Latest (Descending)
+        option(value="sort-status-done") Sort by Not Done 
+        option(value="sort-status-not-done") Sort by Done
+
+    ul
+      each todo in todos
+        li(class="todo-item")
+          h2 #{todo.title}
+          p Description: #{todo.description}
+          p Category: #{todo.category || 'No category'}
+          p Deadline: #{new Date(todo.deadline).toLocaleDateString()}
+          p
+            span Status: 
+            span(id=`status-${todo.id}`) #{todo.is_done ? 'Done' : 'Not Done'}
+          button(id=`mark-button-${todo.id}` onclick=`toggleMarkButton('${todo.id}')` type="button" class="action-button") #{todo.is_done ? 'Mark As Undone' : 'Mark As Done'}
+          span(style="margin-right: 10px;") 
+          button(id=`delete-button-${todo.id}` type="button" class="action-button delete-button") Delete
+
+    script(src="/resources/js/script.js")
